@@ -1,0 +1,33 @@
+{
+  "title": "Política Editorial",
+  "intro": "O Tech Clube (https://www.techclube.com.br/) é um portal brasileiro de tecnologia, reviews, inteligência artificial e carreira em TI.",
+  "content": [
+    {
+      "title": "1. Independência editorial",
+      "paragraphs": [
+        "Nossa publicação é orientada pela utilidade, pela precisão técnica e pelo respeito aos leitores.",
+        "O portal está sob responsabilidade editorial de Ana Costa."
+      ],
+      "items": [
+        "Diferenciamos tutorial, notícia, opinião, review e publicidade.",
+        "Relações comerciais não determinam conclusões, notas ou recomendações.",
+        "Conteúdos patrocinados, empréstimos de produtos e links de afiliados são identificados com clareza."
+      ]
+    },
+    {
+      "title": "2. Referências, testes e publicação",
+      "paragraphs": [
+        "Buscamos documentação oficial, fontes especializadas e contexto suficiente. Especificações, versões, preços e políticas são conferidos antes da publicação.",
+        "Resultados de testes devem informar condições, limitações e critérios para que o leitor entenda o alcance da conclusão."
+      ]
+    },
+    {
+      "title": "3. Correções e contato",
+      "paragraphs": [
+        "Corrigimos erros factuais de forma transparente e atualizamos guias quando surgem mudanças relevantes.",
+        "Responsável editorial: Ana Costa",
+        "E-mail: contato@techclube.com.br"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Tecnologia",
+    "slug": "tecnologia",
+    "description": "Tendências, segurança, privacidade e as mudanças que já estão redefinindo o cotidiano digital."
+  },
+  {
+    "name": "Reviews",
+    "slug": "reviews",
+    "description": "Produtos e serviços avaliados com critérios claros, contexto de uso e atenção ao custo-benefício."
+  },
+  {
+    "name": "Inteligência Artificial",
+    "slug": "inteligencia-artificial",
+    "description": "Ferramentas, conceitos e aplicações de IA explicados sem exagero e com foco em utilidade real."
+  },
+  {
+    "name": "TI & Carreira",
+    "slug": "ti-e-carreira",
+    "description": "Aprendizado, mercado, produtividade e decisões profissionais para quem trabalha ou quer trabalhar com tecnologia."
+  },
+  {
+    "name": "Blog",
+    "slug": "blog",
+    "description": ""
+  }
+]

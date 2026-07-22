@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 80" role="img" aria-labelledby="title desc">
+  <title id="title">Blogueiros do Mundo</title>
+  <desc id="desc">Símbolo circular com as letras BM e o nome Blogueiros do Mundo</desc>
+  <g fill="none" stroke="#ffffff" stroke-width="3">
+    <circle cx="40" cy="40" r="34" fill="#f6c445"/>
+    <path d="M8 40h64M40 6c12 10 18 21 18 34S52 64 40 74M40 6C28 16 22 27 22 40s6 24 18 34" stroke="#071c33" opacity=".75"/>
+  </g>
+  <circle cx="65" cy="16" r="7" fill="#e7483f"/>
+  <text x="40" y="47" text-anchor="middle" fill="#071c33" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="900" letter-spacing="-1">BM</text>
+  <text x="90" y="36" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="900" letter-spacing="-.6">BLOGUEIROS</text>
+  <text x="91" y="60" fill="#f6c445" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="800" letter-spacing="4.4">DO MUNDO</text>
+</svg>

@@ -1,0 +1,74 @@
+---
+import { withInternalTrailingSlash } from '../lib/urls';
+import { readData } from '../lib/readData';
+
+interface Props { data?: any; }
+const d = Astro.props.data || {};
+const features = d.features || [];
+const ctaPrimary = d.ctaPrimary || { text: 'Conheça o projeto', href: '/sobre/' };
+const ctaSecondary = d.ctaSecondary || { text: 'Entre em contato', href: '/contato/' };
+const authors = readData<any[]>('authors.json', []);
+const author = authors[0] || { name: 'Ana Costa', role: 'Jornalista de tecnologia e editora-chefe' };
+---
+
+<section class="about section" id="sobre">
+  <div class="about-grid-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-media animate-on-scroll">
+        <div class="portrait"><img src={d.imagePrimary} alt={`${author.name}, jornalista de tecnologia e editora-chefe do Tech Clube`} loading="lazy" /></div>
+        <div class="tech-frame"><img src={d.imageSecondary} alt="Visual abstrato de tecnologia em azul e verde" loading="lazy" /></div>
+        <div class="editor-card"><span>Editora-chefe</span><strong>{author.name}</strong><p>“Tecnologia só é útil quando a gente entende o que ela muda na prática.”</p></div>
+        <span class="media-mark" aria-hidden="true">TC+</span>
+      </div>
+
+      <div class="about-copy animate-on-scroll">
+        <span class="section-label">{d.label}</span>
+        <h2>{d.title}<em>{d.titleAccent}</em></h2>
+        <p>{d.text1}</p>
+        <p>{d.text2}</p>
+        <div class="about-actions">
+          <a href={withInternalTrailingSlash(ctaPrimary.href)} class="btn btn-secondary">{ctaPrimary.text}<span aria-hidden="true">→</span></a>
+          <a href={withInternalTrailingSlash(ctaSecondary.href)} class="about-link">{ctaSecondary.text} <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-features stagger-children animate-on-scroll">
+      {features.map((feature: any) => (
+        <article><span>{feature.number}</span><h3>{feature.title}</h3><p>{feature.description}</p></article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .about { background: var(--color-bg-dark); color: #fff; overflow: hidden; }
+  .about-grid-bg { background-image: linear-gradient(rgba(80,126,188,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(80,126,188,.06) 1px, transparent 1px); background-size: 46px 46px; inset: 0; position: absolute; }
+  .about::before { background: radial-gradient(circle, rgba(47,129,255,.22), transparent 68%); content: ''; height: 760px; position: absolute; right: -250px; top: -320px; width: 760px; }
+  .about-grid { align-items: center; display: grid; gap: 6rem; grid-template-columns: 1fr 1fr; position: relative; z-index: 1; }
+  .about-media { min-height: 620px; position: relative; }
+  .portrait { border: 1px solid rgba(117,163,225,.3); border-radius: var(--radius-xl); box-shadow: 0 28px 70px rgba(0,0,0,.3); height: 550px; left: 0; overflow: hidden; position: absolute; top: 0; width: 74%; }
+  .tech-frame { border: 7px solid var(--color-bg-dark); border-radius: var(--radius-lg); bottom: 0; box-shadow: var(--shadow-lg); height: 245px; overflow: hidden; position: absolute; right: 0; width: 55%; }
+  .portrait img, .tech-frame img { height: 100%; object-fit: cover; width: 100%; }
+  .portrait img { object-position: center 28%; }
+  .editor-card { backdrop-filter: blur(14px); background: rgba(47,129,255,.94); border: 1px solid rgba(255,255,255,.18); border-radius: var(--radius-md); bottom: 30px; color: #fff; left: 1%; max-width: 330px; padding: 1.25rem 1.4rem; position: absolute; z-index: 2; }
+  .editor-card span { color: var(--color-warm); font-family: var(--font-mono); font-size: .58rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; }
+  .editor-card strong { display: block; font-family: var(--font-heading); font-size: 1.5rem; margin: .2rem 0; }
+  .editor-card p { color: rgba(255,255,255,.82); font-size: .72rem; line-height: 1.55; }
+  .media-mark { align-items: center; background: var(--color-warm); border-radius: var(--radius-sm); color: var(--color-bg-dark); display: flex; font-family: var(--font-mono); font-size: .72rem; font-weight: 700; height: 58px; justify-content: center; position: absolute; right: 6%; top: 4%; width: 58px; }
+  .about-copy .section-label { color: var(--color-warm); }
+  .about-copy h2 { color: #fff; font-size: clamp(3.2rem, 5.2vw, 5.7rem); font-weight: 700; letter-spacing: -.07em; line-height: .88; margin-bottom: 2rem; }
+  .about-copy h2 em { color: var(--color-primary-light); display: block; font-style: normal; font-weight: 600; }
+  .about-copy > p { color: #9db0ca; line-height: 1.82; margin-bottom: 1rem; max-width: 600px; }
+  .about-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 2rem; }
+  .about-link { color: #fff; font-size: .67rem; font-weight: 800; text-transform: uppercase; }
+  .about-link:hover { color: var(--color-warm); }
+  .about-features { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); margin-top: 5.5rem; position: relative; z-index: 1; }
+  .about-features article { background: rgba(255,255,255,.035); border: 1px solid rgba(138,174,223,.14); border-radius: var(--radius-md); padding: 1.6rem; }
+  .about-features span { color: var(--color-warm); font-family: var(--font-mono); font-size: .64rem; }
+  .about-features h3 { color: #fff; font-size: 1.5rem; margin: .5rem 0; }
+  .about-features p { color: #8398b6; font-size: .78rem; line-height: 1.68; }
+  @media (max-width: 980px) { .about-grid { grid-template-columns: 1fr; } .about-media { max-width: 720px; width: 100%; } }
+  @media (max-width: 700px) { .about-media { min-height: 520px; } .portrait { height: 445px; width: 84%; } .tech-frame { height: 190px; width: 58%; } .editor-card { bottom: 2px; } .about-features { grid-template-columns: 1fr; } }
+</style>

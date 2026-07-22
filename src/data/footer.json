@@ -1,0 +1,37 @@
+{
+  "cta": {
+    "title": "Menos hype.",
+    "titleAccent": "Mais sinal.",
+    "text": "Entre no clube de quem quer entender tecnologia antes de apertar o botão de comprar."
+  },
+  "about": "O Tech Clube publica reviews independentes, guias e análises para tornar decisões sobre tecnologia mais claras, conscientes e úteis.",
+  "social": [
+    { "label": "Instagram", "href": "https://www.instagram.com/", "icon": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><rect x=\"2\" y=\"2\" width=\"20\" height=\"20\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"17.5\" cy=\"6.5\" r=\"1.5\" fill=\"currentColor\" stroke=\"none\"/></svg>" },
+    { "label": "YouTube", "href": "https://www.youtube.com/", "icon": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><path d=\"M22 12s0-4-1-6c-.5-1-1.5-1.5-2.5-1.7C16.7 4 12 4 12 4s-4.7 0-6.5.3C4.5 4.5 3.5 5 3 6c-1 2-1 6-1 6s0 4 1 6c.5 1 1.5 1.5 2.5 1.7C7.3 20 12 20s4.7 0 6.5-.3C19.5 19.5 20.5 19 21 18c1-2 1-6 1-6Z\"/><path d=\"m10 9 5 3-5 3V9Z\"/></svg>" }
+  ],
+  "columns": [
+    {
+      "heading": "Explore",
+      "links": [
+        { "href": "/tecnologia/", "label": "Tecnologia" },
+        { "href": "/reviews/", "label": "Reviews" },
+        { "href": "/inteligencia-artificial/", "label": "Inteligência Artificial" },
+        { "href": "/ti-e-carreira/", "label": "TI & Carreira" },
+        { "href": "/blog/", "label": "Todos os artigos" }
+      ]
+    },
+    {
+      "heading": "Tech Clube",
+      "links": [
+        { "href": "/sobre/", "label": "Sobre" },
+        { "href": "/contato/", "label": "Contato" },
+        { "href": "/politica-editorial/", "label": "Política editorial" },
+        { "href": "/correcoes-e-retratacoes/", "label": "Correções" },
+        { "href": "/privacidade/", "label": "Privacidade" },
+        { "href": "/termos/", "label": "Termos de uso" }
+      ]
+    }
+  ],
+  "copyright": "© {year} Tech Clube. Todos os direitos reservados.",
+  "disclaimer": "Especificações, preços, versões de software e políticas de serviços podem mudar. Confirme os dados mais recentes antes de comprar ou contratar."
+}

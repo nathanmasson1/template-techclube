@@ -1,0 +1,14 @@
+{
+  "title": "Termos de Uso",
+  "intro": "Bem-vindo ao Tech Clube (https://www.techclube.com.br/). Ao acessar este portal, você concorda com estes Termos de Uso.",
+  "content": [
+    {
+      "title": "1. Uso do conteúdo",
+      "paragraphs": ["Textos, marcas, layouts e materiais publicados pertencem ao Tech Clube ou a seus autores e licenciantes, salvo indicação em contrário."],
+      "items": ["É permitido compartilhar links públicos para nossas páginas.", "Citações curtas devem indicar o Tech Clube e incluir link para a publicação original.", "A reprodução integral de textos e imagens depende de autorização."]
+    },
+    { "title": "2. Natureza das informações", "paragraphs": ["O conteúdo tem finalidade editorial e informativa. Especificações, preços, versões, disponibilidade e políticas de serviços podem mudar; confirme informações com fabricantes e fornecedores responsáveis."] },
+    { "title": "3. Links externos", "paragraphs": ["Links externos levam a serviços de terceiros, cujas políticas, disponibilidade e segurança não são controladas pelo Tech Clube."] },
+    { "title": "4. Contato", "paragraphs": ["E-mail: contato@techclube.com.br", "Endereço editorial: Brasil"] }
+  ]
+}

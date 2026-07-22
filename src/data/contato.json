@@ -1,0 +1,58 @@
+{
+  "seo": {
+    "title": "Contato",
+    "description": "Fale com o Tech Clube sobre pautas, correções, produtos, tecnologia e parcerias editoriais.",
+    "image": "/images/tech-clube/ana-costa.png"
+  },
+  "hero": {
+    "label": "Canal aberto",
+    "title": "Tem uma boa pergunta?",
+    "titleAccent": "Vamos investigar",
+    "subtitle": "Sugestões de pauta, dúvidas técnicas, correções, produtos para análise e propostas de parceria são bem-vindos."
+  },
+  "methods": [
+    {
+      "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z\"/><polyline points=\"22,6 12,13 2,6\"/></svg>",
+      "title": "E-mail",
+      "detail": "contato@techclube.com.br",
+      "description": "Para dúvidas, correções, convites, pautas e propostas de parceria."
+    },
+    {
+      "icon": "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/><path d=\"M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.1 1 1.8h6c0-.7.3-1.3 1-1.8A7 7 0 0 0 12 2Z\"/></svg>",
+      "title": "Sugira uma análise",
+      "detail": "conte qual decisão precisa de clareza",
+      "description": "Envie o produto, serviço ou tema e explique quais dúvidas uma boa análise deveria responder."
+    }
+  ],
+  "form": {
+    "title": "Mande uma mensagem",
+    "subtitle": "Inclua o máximo de contexto útil para encaminharmos sua mensagem corretamente.",
+    "nameLabel": "Nome",
+    "namePlaceholder": "Seu nome",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "seu@email.com",
+    "subjectLabel": "Assunto",
+    "subjectPlaceholder": "Escolha um assunto",
+    "subjects": [
+      { "value": "duvida", "label": "Dúvida sobre tecnologia" },
+      { "value": "pauta", "label": "Sugestão de pauta" },
+      { "value": "review", "label": "Produto para review" },
+      { "value": "correcao", "label": "Correção de conteúdo" },
+      { "value": "parceria", "label": "Proposta de parceria" },
+      { "value": "outro", "label": "Outro assunto" }
+    ],
+    "messageLabel": "Mensagem",
+    "messagePlaceholder": "Conte sua dúvida, sugestão ou proposta e inclua os links necessários...",
+    "submitText": "Enviar mensagem",
+    "successText": "Mensagem preparada com sucesso!"
+  },
+  "faq": {
+    "title": "Antes de enviar",
+    "items": [
+      { "q": "Posso sugerir um produto para review?", "a": "Sim. Informe o modelo exato, o principal motivo da sugestão e quais dúvidas de uso deveriam orientar o teste." },
+      { "q": "O Tech Clube recebe produtos de empresas?", "a": "Sim, para avaliação independente e sem garantia de publicação ou nota positiva. Empréstimos e apoios são identificados com transparência." },
+      { "q": "Vocês respondem dúvidas técnicas individuais?", "a": "Priorizamos questões que possam ajudar mais leitores. Não oferecemos suporte técnico particular, mas uma boa pergunta pode virar pauta." },
+      { "q": "Como pedir uma correção?", "a": "Envie o link, o trecho questionado e, sempre que possível, uma fonte atualizada para conferência." }
+    ]
+  }
+}

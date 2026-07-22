@@ -1,0 +1,105 @@
+---
+import { withInternalTrailingSlash } from '../lib/urls';
+
+interface Props { data?: any; }
+const d = Astro.props.data || {};
+const ctaPrimary = d.ctaPrimary || { text: 'Ler em destaque', href: '/blog/' };
+const ctaSecondary = d.ctaSecondary || { text: 'Ver todos os conteúdos', href: '/blog/' };
+const featured = d.featured || [];
+const stats = d.stats || [];
+---
+
+<section class="hero">
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="container hero-shell">
+    <div class="hero-copy animate-on-scroll">
+      <span class="hero-badge"><i></i>{d.badge}</span>
+      <p class="hero-code">/ informação que vira decisão</p>
+      <h1>{d.title}</h1>
+      <p class="hero-subtitle">{d.subtitle}</p>
+      <div class="hero-actions">
+        <a href={withInternalTrailingSlash(ctaPrimary.href)} class="btn btn-secondary">{ctaPrimary.text}<span aria-hidden="true">→</span></a>
+        <a href={withInternalTrailingSlash(ctaSecondary.href)} class="hero-more">{ctaSecondary.text}<span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-stats">
+        {stats.map((stat: any) => <div><strong>{stat.number}</strong><span>{stat.label}</span></div>)}
+      </div>
+    </div>
+
+    <a href={withInternalTrailingSlash(ctaPrimary.href)} class="hero-feature animate-on-scroll">
+      <img src={d.image} alt={d.imageAlt || d.headline} />
+      <div class="image-overlay"></div>
+      <div class="feature-top"><span>TC / 01</span><b>Em destaque</b></div>
+      <div class="feature-caption">
+        <span>{d.category || 'Destaque'}</span>
+        <h2>{d.headline}</h2>
+        <b>Ler análise <i aria-hidden="true">↗</i></b>
+      </div>
+    </a>
+  </div>
+
+  <div class="signal-strip" aria-label="Editorias do Tech Clube">
+    <div><span>Tecnologia</span><i>+</i><span>Reviews</span><i>+</i><span>Inteligência Artificial</span><i>+</i><span>TI & Carreira</span><i>+</i><span>Tech Clube</span></div>
+  </div>
+
+  <div class="container dispatches animate-on-scroll">
+    <div class="dispatch-heading"><span>Comece por aqui</span><strong>03</strong></div>
+    {featured.map((item: any, index: number) => (
+      <a href={withInternalTrailingSlash(item.href || '/blog/')} class="dispatch-card">
+        <span class="dispatch-index">0{index + 1}</span>
+        <div><small>{item.tag}</small><h3>{item.title}</h3></div>
+        <b aria-hidden="true">↗</b>
+      </a>
+    ))}
+  </div>
+</section>
+
+<style>
+  .hero { background: var(--color-bg-dark); color: #fff; overflow: hidden; padding-top: calc(var(--navbar-height) + 22px); position: relative; }
+  .hero-grid { background-image: linear-gradient(rgba(91,143,214,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(91,143,214,.07) 1px, transparent 1px); background-size: 42px 42px; inset: 0; mask-image: linear-gradient(to bottom, black 20%, transparent 78%); position: absolute; }
+  .hero::before { background: var(--color-primary); border-radius: 50%; content: ''; filter: blur(120px); height: 390px; left: -220px; opacity: .22; position: absolute; top: 170px; width: 390px; }
+  .hero-shell { align-items: stretch; display: grid; gap: 2.4rem; grid-template-columns: .94fr 1.06fr; min-height: 690px; padding-bottom: 3.4rem; padding-top: 3.7rem; position: relative; }
+  .hero-copy { display: flex; flex-direction: column; justify-content: center; padding-right: 1.4rem; position: relative; z-index: 2; }
+  .hero-badge { align-items: center; border: 1px solid rgba(183,243,74,.25); border-radius: var(--radius-full); color: var(--color-warm); display: inline-flex; font-family: var(--font-mono); font-size: .65rem; font-weight: 600; gap: .65rem; letter-spacing: .1em; margin-bottom: 1.4rem; padding: .52rem .75rem; text-transform: uppercase; width: fit-content; }
+  .hero-badge i { background: var(--color-warm); box-shadow: 0 0 12px var(--color-warm); height: 6px; width: 6px; }
+  .hero-code { color: #6584ad; font-family: var(--font-mono); font-size: .7rem; letter-spacing: .04em; margin-bottom: .8rem; }
+  .hero-copy h1 { color: #f6f9ff; font-size: clamp(4.1rem, 7vw, 7.2rem); font-weight: 700; letter-spacing: -.075em; line-height: .86; max-width: 8.8ch; }
+  .hero-subtitle { color: #a8b8cf; font-size: 1rem; line-height: 1.78; margin: 1.7rem 0 1.9rem; max-width: 540px; }
+  .hero-actions { align-items: center; display: flex; flex-wrap: wrap; gap: 1.3rem; }
+  .hero-more { color: #d6e4f8; font-size: .72rem; font-weight: 800; }
+  .hero-more:hover { color: var(--color-warm); }
+  .hero-more span { color: var(--color-warm); margin-left: .25rem; }
+  .hero-stats { border-top: 1px solid rgba(155,182,220,.16); display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); margin-top: 3rem; padding-top: 1.35rem; }
+  .hero-stats strong { color: #fff; display: block; font-family: var(--font-heading); font-size: 1.25rem; line-height: 1; }
+  .hero-stats span { color: #7086a5; display: block; font-size: .59rem; line-height: 1.45; margin-top: .4rem; text-transform: uppercase; }
+  .hero-feature { border: 1px solid rgba(111,157,223,.25); border-radius: var(--radius-xl); color: #fff; display: block; min-height: 610px; overflow: hidden; position: relative; box-shadow: 0 35px 90px rgba(0,0,0,.42); }
+  .hero-feature::before { border: 1px solid rgba(255,255,255,.15); content: ''; inset: 12px; pointer-events: none; position: absolute; z-index: 2; }
+  .hero-feature > img { height: 100%; inset: 0; object-fit: cover; position: absolute; transition: transform 900ms var(--ease-out-expo); width: 100%; }
+  .hero-feature:hover > img { transform: scale(1.035); }
+  .image-overlay { background: linear-gradient(180deg, rgba(7,17,31,.05) 30%, rgba(7,17,31,.94) 100%); inset: 0; position: absolute; }
+  .feature-top { align-items: center; display: flex; justify-content: space-between; left: 0; padding: 1.7rem; position: absolute; right: 0; top: 0; z-index: 3; }
+  .feature-top span { backdrop-filter: blur(8px); background: rgba(7,17,31,.55); border: 1px solid rgba(255,255,255,.24); border-radius: var(--radius-xs); color: #d9e8ff; font-family: var(--font-mono); font-size: .6rem; padding: .6rem .72rem; }
+  .feature-top b { background: var(--color-warm); border-radius: var(--radius-xs); color: var(--color-bg-dark); font-size: .58rem; letter-spacing: .08em; padding: .56rem .75rem; text-transform: uppercase; }
+  .feature-caption { bottom: 0; left: 0; padding: 2.2rem; position: absolute; right: 0; z-index: 3; }
+  .feature-caption > span { color: var(--color-warm); font-family: var(--font-mono); font-size: .63rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  .feature-caption h2 { color: #fff; font-size: clamp(2rem, 3.3vw, 3.5rem); font-weight: 650; line-height: 1; margin: .65rem 0 1.15rem; max-width: 13ch; }
+  .feature-caption > b { align-items: center; color: #fff; display: flex; font-size: .68rem; gap: .5rem; text-transform: uppercase; }
+  .feature-caption i { color: var(--color-warm); font-style: normal; }
+  .signal-strip { background: var(--color-warm); color: var(--color-bg-dark); overflow: hidden; position: relative; }
+  .signal-strip > div { align-items: center; display: flex; gap: 1.7rem; justify-content: center; min-width: max-content; padding: .85rem 1rem; }
+  .signal-strip span { font-family: var(--font-heading); font-size: 1rem; font-weight: 700; letter-spacing: -.02em; }
+  .signal-strip i { font-family: var(--font-mono); font-style: normal; font-weight: 700; }
+  .dispatches { display: grid; grid-template-columns: .7fr repeat(3, 1fr); padding-bottom: 4rem; padding-top: 4rem; position: relative; }
+  .dispatch-heading, .dispatch-card { min-height: 142px; padding: 1.3rem; }
+  .dispatch-heading { display: flex; flex-direction: column; justify-content: space-between; padding-left: 0; }
+  .dispatch-heading span { color: var(--color-warm); font-family: var(--font-mono); font-size: .62rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .dispatch-heading strong { color: #1e3553; font-family: var(--font-heading); font-size: 3.2rem; line-height: 1; }
+  .dispatch-card { border-left: 1px solid rgba(149,178,218,.16); color: #fff; display: grid; gap: .9rem; grid-template-columns: auto 1fr auto; transition: background var(--transition-fast), transform var(--transition-base); }
+  .dispatch-card:hover { background: rgba(255,255,255,.045); border-radius: var(--radius-md); color: #fff; transform: translateY(-4px); }
+  .dispatch-index { color: #5a7396; font-family: var(--font-mono); font-size: .6rem; }
+  .dispatch-card small { color: var(--color-warm); font-family: var(--font-mono); font-size: .55rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .dispatch-card h3 { color: #eaf2ff; font-size: 1.05rem; font-weight: 600; line-height: 1.25; margin-top: .35rem; }
+  .dispatch-card > b { color: var(--color-primary-light); }
+  @media (max-width: 980px) { .hero-shell { grid-template-columns: 1fr; } .hero-copy { padding-right: 0; } .hero-copy h1 { max-width: 10ch; } .hero-feature { min-height: 560px; } .dispatches { grid-template-columns: 1fr 1fr; } .dispatch-heading { grid-row: span 2; } }
+  @media (max-width: 680px) { .hero-shell { padding-bottom: 2rem; } .hero-copy h1 { font-size: clamp(3.6rem, 17vw, 5.2rem); } .hero-stats { grid-template-columns: 1fr; } .hero-feature { min-height: 470px; } .feature-caption { padding: 1.5rem; } .dispatches { grid-template-columns: 1fr; } .dispatch-heading { min-height: 80px; } .dispatch-card { border-left: 0; border-top: 1px solid rgba(149,178,218,.16); } }
+</style>

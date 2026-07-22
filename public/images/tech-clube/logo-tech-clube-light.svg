@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="88" viewBox="0 0 384 88" role="img" aria-labelledby="title desc">
+  <title id="title">Tech Clube</title>
+  <desc id="desc">Versão clara da marca Tech Clube.</desc>
+  <g fill="none" fill-rule="evenodd">
+    <rect width="72" height="72" x="8" y="8" rx="20" fill="#11233E" stroke="#29446A"/>
+    <path fill="#57A0FF" d="M21 25h33v9H42v29H32V34H21z"/>
+    <path fill="#B7F34A" d="M55 39a14 14 0 1 0 0 18l-7-6a5 5 0 1 1 0-6z"/>
+    <path stroke="#B7F34A" stroke-linecap="round" stroke-width="3" d="M62 20v8m-4-4h8"/>
+    <text x="96" y="42" fill="#F6F9FF" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" letter-spacing="-1.5">TECH</text>
+    <text x="96" y="70" fill="#B7F34A" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="5">CLUBE</text>
+  </g>
+</svg>

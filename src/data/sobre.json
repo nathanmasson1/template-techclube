@@ -1,0 +1,43 @@
+{
+  "seo": {
+    "title": "Sobre o Tech Clube",
+    "description": "Conheça Ana Costa e os princípios editoriais do Tech Clube.",
+    "image": "/images/tech-clube/ana-costa.png"
+  },
+  "hero": {
+    "label": "Sobre o clube",
+    "title": "Tecnologia merece",
+    "titleAccent": "clareza, não espetáculo",
+    "paragraphs": [
+      "O Tech Clube é uma publicação brasileira para quem quer entender tecnologia antes de comprar, adotar ou recomendar.",
+      "Criado por Ana Costa, o projeto reúne reviews independentes, guias práticos e análises que conectam especificações, experiência de uso, privacidade, custo e impacto no trabalho."
+    ],
+    "stats": [
+      { "number": "4", "label": "editorias especializadas" },
+      { "number": "100%", "label": "responsabilidade editorial" },
+      { "number": "Zero", "label": "jargão sem explicação" }
+    ]
+  },
+  "mission": {
+    "label": "Nosso método",
+    "title": "Contexto para entender. Critérios para decidir.",
+    "subtitle": "Uma boa análise não diz apenas se algo é bom; ela explica para quem, em qual cenário e por quê.",
+    "items": [
+      { "number": "01", "title": "Investigar", "text": "Conferimos documentação, especificações, políticas e evidências antes de publicar." },
+      { "number": "02", "title": "Testar", "text": "Avaliamos produtos e ferramentas em cenários próximos do uso cotidiano." },
+      { "number": "03", "title": "Comparar", "text": "Colocamos desempenho, preço e limitações lado a lado para revelar os verdadeiros compromissos." },
+      { "number": "04", "title": "Explicar", "text": "Traduzimos conceitos técnicos sem simplificar demais nem esconder incertezas." }
+    ]
+  },
+  "values": [
+    { "title": "Utilidade antes do hype", "text": "Tendência só vira recomendação quando resolve um problema concreto com segurança e consistência." },
+    { "title": "Opinião com transparência", "text": "Critérios, relações comerciais, limitações de teste e possíveis conflitos aparecem de forma clara." },
+    { "title": "Tecnologia para pessoas", "text": "Privacidade, acessibilidade, longevidade e impacto no trabalho fazem parte de toda boa decisão." }
+  ],
+  "cta": {
+    "title": "Tem uma pauta, uma correção ou um produto para sugerir?",
+    "text": "Escreva para a redação. Boas perguntas e experiências de uso ajudam o Tech Clube a produzir análises mais úteis.",
+    "ctaPrimary": { "text": "Entrar em contato", "href": "/contato/" },
+    "ctaSecondary": { "text": "Explorar os artigos", "href": "/blog/" }
+  }
+}

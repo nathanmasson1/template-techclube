@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import PostCard from './PostCard.astro';
+import { isPostPublic } from '../lib/postVisibility';
+import categoriesRaw from '../data/categories.json';
+import { withInternalTrailingSlash } from '../lib/urls';
+
+interface Props { data?: any; limit?: number; }
+const d = Astro.props.data || {};
+const limit = d.limit || Astro.props.limit || 6;
+const allowedCategories = new Set((categoriesRaw as Array<{ slug: string }>).map((category) => category.slug));
+const posts = (await getCollection('blog', ({ data }) => isPostPublic(data)))
+  .filter((post) => allowedCategories.has(post.data.category))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, limit);
+---
+
+<section class="posts-section section" id="artigos">
+  <div class="container">
+    <div class="posts-heading animate-on-scroll">
+      <div><span class="section-label">{d.label || 'Em análise'}</span><h2>{d.title || 'Conteúdo para usar, não só para rolar.'}</h2></div>
+      <div><p>{d.subtitle}</p><a href={withInternalTrailingSlash(d.ctaHref || '/blog/')}>{d.ctaText || 'Ver todos os artigos'} <span aria-hidden="true">→</span></a></div>
+    </div>
+
+    {posts.length > 0 ? (
+      <div class="posts-grid">
+        {posts.map((post) => (
+          <PostCard title={post.data.title} description={post.data.description} pubDate={post.data.pubDate} image={post.data.image} imageAlt={post.data.imageAlt} category={post.data.category} slug={post.id} />
+        ))}
+      </div>
+    ) : (
+      <div class="empty-posts"><strong>Novas análises estão em preparação.</strong><p>Enquanto isso, escolha uma editoria e explore os conteúdos já publicados.</p></div>
+    )}
+  </div>
+</section>
+
+<style>
+  .posts-section { background: var(--color-bg-pure); overflow: hidden; }
+  .posts-heading { align-items: end; display: grid; gap: 4rem; grid-template-columns: 1.15fr .85fr; margin-bottom: 3.5rem; }
+  .posts-heading h2 { font-size: clamp(3.1rem, 5.5vw, 5.7rem); font-weight: 700; letter-spacing: -.07em; line-height: .9; max-width: 13ch; }
+  .posts-heading > div:last-child { border-left: 3px solid var(--color-warm); padding-left: 1.6rem; }
+  .posts-heading p { color: var(--color-text-muted); font-size: .92rem; line-height: 1.78; margin-bottom: 1rem; }
+  .posts-heading a { color: var(--color-primary); font-size: .68rem; font-weight: 800; text-transform: uppercase; }
+  .posts-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(2, 1fr); }
+  .empty-posts { background: var(--color-bg); border-radius: var(--radius-xl); padding: 3rem; }
+  .empty-posts strong { display: block; font-family: var(--font-heading); font-size: 2rem; }
+  .empty-posts p { color: var(--color-text-muted); margin-top: .5rem; }
+  @media (max-width: 760px) { .posts-heading { align-items: start; gap: 1.5rem; grid-template-columns: 1fr; } .posts-heading > div:last-child { border-left: 0; padding-left: 0; } .posts-grid { grid-template-columns: 1fr; } }
+</style>

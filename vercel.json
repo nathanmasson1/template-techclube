@@ -1,0 +1,61 @@
+{
+  "trailingSlash": true,
+  "crons": [
+    {
+      "path": "/api/cron/publish-scheduled/",
+      "schedule": "0 20 * * *"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/gabinete-x-trike-k3-case-s-fonte-preto-verde-k3-mtlgabik3/",
+      "destination": "/gabinete-x-trike-k3-preto-e-verde-design-gamer-e-otimo-custo-beneficio/",
+      "permanent": true
+    },
+    {
+      "source": "/monitor-led-viewsonic-vp2770-27-polegadas-2560x1440-20m-1-wid-vp2770-led/",
+      "destination": "/monitor-viewsonic-vp2770-27-quad-hd-qualidade-profissional-para-trabalho-e-criacao/",
+      "permanent": true
+    },
+    {
+      "source": "/fonte-corsair-500w-80plus-branca-atx12v-2-2-pfc-s-cabo-ssa-cmpsu-500cxv2/",
+      "destination": "/fonte-corsair-500w-80-plus-vale-a-pena-para-montar-um-pc-gamer/",
+      "permanent": true
+    },
+    {
+      "source": "/headset-corsair-vengeance-2100-wireless-dolby-7-1-gaming-ca-9011127-na/",
+      "destination": "/headset-corsair-vengeance-2100-wireless-7-1-analise-completa-e-recursos/",
+      "permanent": true
+    },
+    {
+      "source": "/microcomputador-aio-lenovo-tc-edge71z-7567s3p-lcd-20in-pen-g630-2gb-500g-dvdrw-w7-7567s3p/",
+      "destination": "/lenovo-thinkcentre-edge-71z-all-in-one-especificacoes-e-desempenho/",
+      "permanent": true
+    },
+    {
+      "source": "/placa-mae-asus-micro-atx-para-amd-am1-hdmi-usb-3-0-am1m-a/",
+      "destination": "/placa-mae-asus-am1m-a-recursos-compatibilidade-e-ficha-tecnica/",
+      "permanent": true
+    },
+    {
+      "source": "/fan-cougar-cfd-series-led-black-120x120-cf-d12hb/",
+      "destination": "/fan-cougar-cfd-series-120-mm-led-refrigeracao-eficiente-para-seu-computador/",
+      "permanent": true
+    },
+    {
+      "source": "/lente-nikon-olho-de-peixe-8-mm-f-3-5-para-camera-dslr-viv8mmn/",
+      "destination": "/lente-nikon-olho-de-peixe-8-mm-f-3-5-como-funciona-e-para-quem-e-indicada/",
+      "permanent": true
+    },
+    {
+      "source": "/placa-de-video/",
+      "destination": "/placa-de-video-como-escolher-o-modelo-ideal-para-jogos-edicao-e-trabalho/",
+      "permanent": true
+    },
+    {
+      "source": "/default.asp",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}

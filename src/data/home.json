@@ -1,0 +1,48 @@
+{
+  "hero": {
+    "badge": "Tecnologia sem ruído",
+    "title": "Entenda hoje. Escolha melhor amanhã.",
+    "subtitle": "Reviews independentes, inteligência artificial, hardware, software e carreira em TI — com contexto, testes e respostas que você realmente consegue usar.",
+    "ctaPrimary": { "text": "Ler o review em destaque", "href": "/notebook-para-trabalho-como-escolher-em-2026/" },
+    "ctaSecondary": { "text": "Ver todos os conteúdos", "href": "/blog/" },
+    "image": "/images/tech-clube/hero-tech-clube.png",
+    "imageAlt": "Núcleo digital abstrato iluminado em azul e verde sobre circuitos",
+    "category": "Review em destaque",
+    "headline": "Notebook para trabalho em 2026: o que realmente importa antes da compra",
+    "stats": [
+      { "number": "100%", "label": "independência editorial" },
+      { "number": "2 guias", "label": "inaugurais e aprofundados" },
+      { "number": "4 editorias", "label": "para dominar o universo tech" }
+    ],
+    "featured": [
+      { "tag": "Reviews", "title": "Como escolher um notebook de trabalho sem pagar pelo que você não usa", "href": "/notebook-para-trabalho-como-escolher-em-2026/" },
+      { "tag": "Inteligência Artificial", "title": "Sete usos práticos de IA que economizam tempo de verdade", "href": "/inteligencia-artificial-no-dia-a-dia-7-usos-praticos/" },
+      { "tag": "Manifesto", "title": "Por que o Tech Clube nasceu e como avaliamos tecnologia", "href": "/sobre/" }
+    ]
+  },
+  "socialProof": {},
+  "postsGrid": {
+    "label": "Em análise",
+    "title": "Conteúdo para usar, não só para rolar.",
+    "subtitle": "Guias diretos, reviews com critérios claros e explicações que conectam especificações, custo e uso real.",
+    "limit": 6,
+    "ctaText": "Acessar todos os artigos",
+    "ctaHref": "/blog/"
+  },
+  "about": {
+    "label": "Quem faz o Tech Clube",
+    "title": "Curiosidade técnica,",
+    "titleAccent": "visão humana",
+    "text1": "O Tech Clube é liderado por Ana Costa, jornalista de tecnologia que traduz especificações, tendências e promessas de mercado em informação útil para decisões reais.",
+    "text2": "Aqui, velocidade não vence contexto. Cada review deixa os critérios visíveis, cada guia parte de um problema concreto e toda opinião é separada de publicidade.",
+    "imagePrimary": "/images/tech-clube/ana-costa.png",
+    "imageSecondary": "/images/tech-clube/hero-tech-clube.png",
+    "ctaPrimary": { "text": "Conheça o Tech Clube", "href": "/sobre/" },
+    "ctaSecondary": { "text": "Fale com a Ana", "href": "/contato/" },
+    "features": [
+      { "number": "01", "title": "Testar", "description": "Critérios claros, cenários de uso e limites explicados antes do veredito." },
+      { "number": "02", "title": "Traduzir", "description": "Menos jargão e mais contexto para você entender o que muda na prática." },
+      { "number": "03", "title": "Questionar", "description": "Promessas, tendências e preços analisados com independência editorial." }
+    ]
+  }
+}

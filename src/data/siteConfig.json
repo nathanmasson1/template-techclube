@@ -1,0 +1,46 @@
+{
+  "name": "Tech Clube",
+  "description": "Tecnologia explicada com clareza: reviews independentes, inteligência artificial, hardware, software e carreira em TI.",
+  "url": "https://www.techclube.com.br/",
+  "author": "Ana Costa",
+  "language": "pt-BR",
+  "logo": "/images/tech-clube/logo-tech-clube.svg",
+  "footerLogo": "/images/tech-clube/logo-tech-clube-light.svg",
+  "favicon": "/favicon.svg",
+  "logoMark": "TC",
+  "ctaText": "Explorar conteúdos",
+  "ctaHref": "/blog/",
+  "theme": {
+    "primary": "#2F81FF",
+    "accent": "#B7F34A",
+    "font": "space-grotesk",
+    "dark": "#07111F"
+  },
+  "social": {
+    "instagram": "",
+    "twitter": "",
+    "facebook": "",
+    "youtube": ""
+  },
+  "contact": {
+    "email": "contato@techclube.com.br",
+    "phone": "",
+    "address": "Brasil",
+    "name": "Redação Tech Clube"
+  },
+  "legal": {
+    "terms_last_updated": "22 de julho de 2026",
+    "privacy_last_updated": "22 de julho de 2026"
+  },
+  "phone": "",
+  "address": "Brasil",
+  "ai": { "openaiKey": "" },
+  "footer": {
+    "copyright": "© 2026 Tech Clube",
+    "description": "Tecnologia boa é a que faz sentido na vida real."
+  },
+  "seo": {
+    "title": "Tech Clube",
+    "description": "Reviews, inteligência artificial, hardware, software e carreira em TI com profundidade, independência e linguagem clara."
+  }
+}

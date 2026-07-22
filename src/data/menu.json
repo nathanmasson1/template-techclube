@@ -1,0 +1,10 @@
+{
+  "items": [
+    { "label": "Início", "href": "/", "showCategories": false },
+    { "label": "Tecnologia", "href": "/tecnologia/", "showCategories": false },
+    { "label": "Reviews", "href": "/reviews/", "showCategories": false },
+    { "label": "Inteligência Artificial", "href": "/inteligencia-artificial/", "showCategories": false },
+    { "label": "TI & Carreira", "href": "/ti-e-carreira/", "showCategories": false },
+    { "label": "Sobre", "href": "/sobre/", "showCategories": false }
+  ]
+}

@@ -1,0 +1,77 @@
+---
+import { readData } from '../lib/readData';
+import { withInternalTrailingSlash } from '../lib/urls';
+
+const site = readData('siteConfig.json') || {};
+const menu = readData('menu.json') || {};
+const navLinks = (menu.items || []).map((link: any) => ({ ...link, href: withInternalTrailingSlash(link.href) }));
+const currentPath = Astro.url.pathname;
+const siteLogo = site.logo || '';
+---
+
+<header class="navbar" id="navbar">
+  <div class="status-line"><div class="container"><span><i></i>SINAL ABERTO</span><b>Reviews • IA • Hardware • Software • Carreira</b></div></div>
+  <div class="container navbar-inner">
+    <a href="/" class="brand" aria-label={site.name || 'Tech Clube'}>
+      {siteLogo ? <img src={siteLogo} alt={site.name || 'Tech Clube'} class="brand-image" /> : <strong>Tech Clube</strong>}
+    </a>
+
+    <nav class="navbar-nav" id="navMenu" aria-label="Menu principal">
+      <ul class="navbar-links">
+        {navLinks.map((link: any) => {
+          const isActive = link.href === '/' ? currentPath === '/' : currentPath.startsWith(link.href);
+          return <li><a href={link.href} class:list={['navbar-link', { active: isActive }]}>{link.label}</a></li>;
+        })}
+      </ul>
+      <a href="/blog/" class="all-guides">Todos os artigos <span aria-hidden="true">↗</span></a>
+    </nav>
+
+    <button class="navbar-toggle" id="navToggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="navMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .navbar { background: rgba(255,255,255,.94); border-bottom: 1px solid var(--color-border-light); backdrop-filter: blur(18px); left: 0; position: fixed; top: 0; width: 100%; z-index: 1000; }
+  .status-line { background: var(--color-bg-dark); color: #8fa3bf; font-family: var(--font-mono); font-size: .55rem; letter-spacing: .08em; }
+  .status-line .container { align-items: center; display: flex; justify-content: space-between; min-height: 22px; }
+  .status-line span { align-items: center; color: var(--color-warm); display: flex; gap: .45rem; }
+  .status-line i { background: var(--color-warm); box-shadow: 0 0 10px var(--color-warm); height: 5px; width: 5px; }
+  .status-line b { font-weight: 500; }
+  .navbar-inner { align-items: center; display: grid; gap: 1.5rem; grid-template-columns: 208px 1fr; min-height: var(--navbar-height); }
+  .brand { align-items: center; display: inline-flex; width: fit-content; }
+  .brand-image { height: 48px; max-width: 205px; object-fit: contain; width: auto; }
+  .navbar-nav { align-items: center; display: flex; gap: .8rem; justify-content: flex-end; }
+  .navbar-links { align-items: center; display: flex; gap: .05rem; }
+  .navbar-link { border-bottom: 2px solid transparent; color: var(--color-text-secondary); display: block; font-size: .69rem; font-weight: 700; padding: .7rem .58rem; white-space: nowrap; }
+  .navbar-link:hover, .navbar-link.active { border-bottom-color: var(--color-primary); color: var(--color-text); }
+  .all-guides { background: var(--color-bg-dark); border: 1px solid var(--color-bg-dark); border-radius: var(--radius-xs); color: #fff; font-size: .66rem; font-weight: 800; padding: .78rem .95rem; white-space: nowrap; }
+  .all-guides:hover { background: var(--color-primary); border-color: var(--color-primary); color: #fff; transform: translateY(-2px); }
+  .navbar-toggle { background: transparent; border: 0; cursor: pointer; display: none; justify-self: end; padding: .5rem; }
+  .navbar-toggle span { background: var(--color-text); display: block; height: 2px; margin: 5px 0; transition: transform var(--transition-fast), opacity var(--transition-fast); width: 26px; }
+  .navbar-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .navbar-toggle.active span:nth-child(2) { opacity: 0; }
+  .navbar-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  @media (max-width: 1120px) { .navbar-inner { grid-template-columns: 185px 1fr; } .brand-image { height: 44px; max-width: 180px; } .navbar-link { font-size: .62rem; padding-inline: .42rem; } .all-guides { display: none; } }
+  @media (max-width: 840px) {
+    .status-line b { display: none; }
+    .navbar-inner { display: flex; justify-content: space-between; }
+    .brand-image { height: 42px; max-width: 180px; }
+    .navbar-toggle { display: block; }
+    .navbar-nav { align-items: stretch; background: rgba(255,255,255,.99); border-bottom: 1px solid var(--color-border-light); box-shadow: var(--shadow-lg); display: block; left: 0; opacity: 0; padding: 1.1rem; position: fixed; top: calc(var(--navbar-height) + 22px); transform: translateY(-120%); transition: all var(--transition-base); visibility: hidden; width: 100%; }
+    .navbar-nav.open { opacity: 1; transform: translateY(0); visibility: visible; }
+    .navbar-links { align-items: stretch; display: grid; grid-template-columns: repeat(2, 1fr); gap: .45rem; }
+    .navbar-link { background: var(--color-bg); border: 1px solid var(--color-border-light); border-radius: var(--radius-sm); font-size: .75rem; padding: .9rem; }
+  }
+</style>
+
+<script>
+  const navToggle = document.getElementById('navToggle');
+  const navMenu = document.getElementById('navMenu');
+  navToggle?.addEventListener('click', () => {
+    navToggle.classList.toggle('active');
+    navMenu?.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(navToggle.getAttribute('aria-expanded') !== 'true'));
+  });
+</script>

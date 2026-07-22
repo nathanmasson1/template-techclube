@@ -1,0 +1,92 @@
+---
+import { readData } from '../lib/readData';
+import { withInternalTrailingSlash } from '../lib/urls';
+
+const site = readData('siteConfig.json') || {};
+const footer = readData('footer.json') || {};
+const authors = readData<any[]>('authors.json', []);
+const author = authors[0] || { name: 'Ana Costa', avatar: '/images/tech-clube/ana-costa.png' };
+const currentYear = new Date().getFullYear();
+const social = footer.social || [];
+const columns = footer.columns || [];
+const footerLogo = site.footerLogo || site.logo || '';
+const copyright = (footer.copyright || `© {year} ${site.name}. Todos os direitos reservados.`).replace('{year}', String(currentYear));
+---
+
+<footer class="footer" id="contato">
+  <div class="footer-cta">
+    <div class="container cta-inner">
+      <div><span>TECH CLUBE / PRÓXIMA LEITURA</span><h2>{footer.cta?.title}<em>{footer.cta?.titleAccent}</em></h2><p>{footer.cta?.text}</p></div>
+      <a href="/blog/" class="btn btn-secondary">Explorar conteúdos <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+
+  <div class="footer-main">
+    <div class="footer-grid-bg" aria-hidden="true"></div>
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="/" class="footer-logo" aria-label={site.name || 'Tech Clube'}>
+          {footerLogo ? <img src={footerLogo} alt={site.name || 'Tech Clube'} class="footer-logo-image" /> : <strong>Tech Clube</strong>}
+        </a>
+        <p class="footer-domain">techclube.com.br</p>
+        <p class="footer-about">{footer.about}</p>
+        <div class="footer-social">{social.map((item: any) => <a href={item.href} aria-label={item.label} set:html={item.icon} />)}</div>
+      </div>
+
+      <div class="footer-links-field">
+        {columns.map((column: any) => (
+          <nav aria-label={column.heading}>
+            <p class="footer-heading">{column.heading}</p>
+            <ul>{(column.links || []).map((link: any) => <li><a href={withInternalTrailingSlash(link.href)}>{link.label}</a></li>)}</ul>
+          </nav>
+        ))}
+      </div>
+
+      <aside class="footer-editor">
+        <img src={author.avatar} alt={author.name} loading="lazy" />
+        <div><span>Editora-chefe</span><strong>{author.name}</strong><a href="/sobre/">Conheça o projeto →</a></div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="footer-bottom"><div class="container"><p>{copyright}</p><p>{footer.disclaimer}</p></div></div>
+</footer>
+
+<style>
+  .footer { background: var(--color-bg-dark); color: #fff; }
+  .footer-cta { background: var(--color-primary); color: #fff; overflow: hidden; padding: 4.5rem 0; position: relative; }
+  .footer-cta::after { border: 1px solid rgba(255,255,255,.18); content: ''; height: 320px; position: absolute; right: -80px; top: -100px; transform: rotate(28deg); width: 320px; }
+  .cta-inner { align-items: center; display: flex; justify-content: space-between; position: relative; z-index: 1; }
+  .cta-inner > div { max-width: 760px; }
+  .cta-inner > div > span { color: var(--color-warm); font-family: var(--font-mono); font-size: .61rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  .cta-inner h2 { color: #fff; font-size: clamp(3rem, 5.5vw, 5.8rem); font-weight: 700; letter-spacing: -.07em; line-height: .88; margin: .6rem 0 1rem; }
+  .cta-inner h2 em { color: var(--color-warm); display: block; font-style: normal; }
+  .cta-inner p { color: rgba(255,255,255,.76); }
+  .cta-inner .btn { flex-shrink: 0; margin-left: 2rem; }
+  .footer-main { overflow: hidden; padding: 5.2rem 0 4.5rem; position: relative; }
+  .footer-grid-bg { background-image: linear-gradient(rgba(95,142,206,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(95,142,206,.06) 1px, transparent 1px); background-size: 44px 44px; inset: 0; position: absolute; }
+  .footer-grid { display: grid; gap: 4rem; grid-template-columns: 1.05fr 1fr .82fr; position: relative; }
+  .footer-logo { display: inline-flex; }
+  .footer-logo-image { height: 58px; width: auto; }
+  .footer-domain { color: var(--color-warm); font-family: var(--font-mono); font-size: .6rem; letter-spacing: .08em; margin: .7rem 0 1.2rem; }
+  .footer-about { color: #8fa2bc; font-size: .78rem; line-height: 1.72; max-width: 380px; }
+  .footer-social { display: flex; gap: .55rem; margin-top: 1.25rem; }
+  .footer-social a { align-items: center; border: 1px solid var(--color-border-dark); border-radius: var(--radius-xs); color: #b9c8dc; display: flex; height: 38px; justify-content: center; width: 38px; }
+  .footer-social a:hover { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+  .footer-links-field { display: grid; gap: 2.5rem; grid-template-columns: repeat(2, 1fr); }
+  .footer-heading { color: var(--color-warm); font-family: var(--font-mono); font-size: .61rem; font-weight: 600; letter-spacing: .1em; margin-bottom: 1rem; text-transform: uppercase; }
+  .footer-links-field li + li { margin-top: .58rem; }
+  .footer-links-field a { color: #9dafc6; font-size: .75rem; }
+  .footer-links-field a:hover { color: #fff; }
+  .footer-editor { align-items: center; background: var(--color-bg-dark-card); border: 1px solid var(--color-border-dark); border-radius: var(--radius-md); display: flex; gap: 1rem; padding: 1rem; }
+  .footer-editor img { border: 2px solid var(--color-primary); border-radius: var(--radius-sm); height: 78px; object-fit: cover; width: 78px; }
+  .footer-editor span { color: var(--color-warm); display: block; font-family: var(--font-mono); font-size: .55rem; text-transform: uppercase; }
+  .footer-editor strong { display: block; font-family: var(--font-heading); font-size: 1.12rem; margin: .15rem 0 .35rem; }
+  .footer-editor a { color: #91a8c5; font-size: .64rem; font-weight: 700; }
+  .footer-bottom { border-top: 1px solid var(--color-border-dark); }
+  .footer-bottom .container { align-items: start; display: flex; gap: 2rem; justify-content: space-between; padding-bottom: 1.3rem; padding-top: 1.3rem; }
+  .footer-bottom p { color: #60738f; font-family: var(--font-mono); font-size: .53rem; line-height: 1.6; }
+  .footer-bottom p:last-child { max-width: 580px; text-align: right; }
+  @media (max-width: 960px) { .cta-inner { align-items: flex-start; flex-direction: column; gap: 2rem; } .cta-inner .btn { margin-left: 0; } .footer-grid { grid-template-columns: 1fr 1fr; } .footer-editor { grid-column: span 2; max-width: 420px; } }
+  @media (max-width: 650px) { .footer-grid { grid-template-columns: 1fr; } .footer-links-field { grid-template-columns: 1fr 1fr; } .footer-editor { grid-column: auto; } .footer-bottom .container { flex-direction: column; } .footer-bottom p:last-child { text-align: left; } }
+</style>

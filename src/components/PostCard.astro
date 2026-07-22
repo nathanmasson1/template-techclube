@@ -1,0 +1,48 @@
+---
+interface Props { title: string; description: string; pubDate: Date; image?: string; imageAlt?: string; category: string; slug: string; rating?: number; badge?: string; priceRange?: string; }
+
+const { title, description, pubDate, image, imageAlt, category, slug } = Astro.props;
+const categoryLabels: Record<string, string> = { tecnologia: 'Tecnologia', reviews: 'Reviews', 'inteligencia-artificial': 'Inteligência Artificial', 'ti-e-carreira': 'TI & Carreira' };
+const formattedDate = pubDate.toLocaleDateString('pt-BR', { day: '2-digit', month: 'short', year: 'numeric' });
+---
+
+<article class:list={['post-card', `category-${category}`, 'animate-on-scroll']}>
+  <a href={`/${slug}/`} class="post-card-link">
+    <div class="post-card-image">
+      {image ? <img src={image} alt={imageAlt || title} loading="lazy" width="900" height="620" /> : <div class="post-card-placeholder"><span>TC</span><small>Tech Clube</small></div>}
+      <span class="post-card-category">{categoryLabels[category] || category}</span>
+    </div>
+    <div class="post-card-body">
+      <div class="post-card-meta"><time datetime={pubDate.toISOString()}>{formattedDate}</time><span>Análise Tech Clube</span></div>
+      <h3>{title}</h3>
+      <p>{description}</p>
+      <div class="post-card-footer"><span>Ler conteúdo</span><b aria-hidden="true">↗</b></div>
+    </div>
+  </a>
+</article>
+
+<style>
+  .post-card { --category-color: var(--color-primary); background: var(--color-bg-pure); border: 1px solid var(--color-border-light); border-radius: var(--radius-lg); height: 100%; overflow: hidden; transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-fast); }
+  .post-card:hover { border-color: var(--category-color); box-shadow: var(--shadow-md); transform: translateY(-7px); }
+  .post-card-link { color: inherit; display: flex; flex-direction: column; height: 100%; }
+  .post-card-link:hover { color: inherit; }
+  .post-card-image { aspect-ratio: 16 / 9; background: var(--color-bg-dark); overflow: hidden; position: relative; }
+  .post-card-image::after { background: linear-gradient(180deg, transparent 45%, rgba(7,17,31,.68)); content: ''; inset: 0; position: absolute; }
+  .post-card-image img { height: 100%; object-fit: cover; transition: transform 800ms var(--ease-out-expo); width: 100%; }
+  .post-card:hover img { transform: scale(1.045); }
+  .post-card-placeholder { align-items: center; color: #fff; display: flex; flex-direction: column; height: 100%; justify-content: center; }
+  .post-card-placeholder span { font-family: var(--font-display); font-size: 4.5rem; line-height: 1; }
+  .post-card-placeholder small { color: var(--color-warm); font-family: var(--font-mono); font-size: .6rem; letter-spacing: .1em; text-transform: uppercase; }
+  .post-card-category { backdrop-filter: blur(10px); background: rgba(7,17,31,.76); border: 1px solid rgba(255,255,255,.2); border-radius: var(--radius-xs); bottom: .9rem; color: #fff; font-size: .6rem; font-weight: 800; left: .9rem; letter-spacing: .07em; padding: .5rem .7rem; position: absolute; text-transform: uppercase; z-index: 2; }
+  .post-card-body { display: flex; flex: 1; flex-direction: column; padding: 1.55rem 1.6rem 1.65rem; }
+  .post-card-meta { align-items: center; color: var(--color-text-faint); display: flex; font-family: var(--font-mono); font-size: .56rem; gap: .8rem; text-transform: uppercase; }
+  .post-card-meta span { color: var(--category-color); }
+  .post-card h3 { font-size: clamp(1.7rem, 3vw, 2.35rem); font-weight: 650; line-height: 1.05; margin: .85rem 0; }
+  .post-card-body > p { color: var(--color-text-muted); display: -webkit-box; font-size: .82rem; line-height: 1.7; margin-bottom: 1.25rem; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .post-card-footer { align-items: center; border-top: 1px solid var(--color-border-light); color: var(--category-color); display: flex; font-size: .63rem; font-weight: 800; justify-content: space-between; margin-top: auto; padding-top: 1rem; text-transform: uppercase; }
+  .post-card-footer b { align-items: center; background: var(--color-bg-dark); border-radius: var(--radius-xs); color: #fff; display: flex; font-size: .9rem; height: 34px; justify-content: center; width: 34px; }
+  .category-tecnologia { --category-color: #2f81ff; }
+  .category-reviews { --category-color: #129a8d; }
+  .category-inteligencia-artificial { --category-color: #7051e7; }
+  .category-ti-e-carreira { --category-color: #689b0a; }
+</style>

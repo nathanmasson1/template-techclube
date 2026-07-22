@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Tech Clube">
+  <rect width="64" height="64" rx="16" fill="#07111F"/>
+  <path fill="#2F81FF" d="M13 16h30v9H33v25H23V25H13z"/>
+  <path fill="#B7F34A" d="M45 28a12 12 0 1 0 0 16l-7-6a4 4 0 1 1 0-4z"/>
+</svg>
